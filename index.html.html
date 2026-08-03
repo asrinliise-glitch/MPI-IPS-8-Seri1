@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI IPS Kelas VIII: Kondisi Geografis Indonesia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32; 
+            --secondary: #1565C0; 
+            --accent: #FF8F00; 
+            --bg-light: #F5F7FA;
+            --text-light: #333333;
+            --glass-bg-light: rgba(255, 255, 255, 0.7);
+            --glass-border-light: rgba(255, 255, 255, 0.5);
+            
+            --bg-dark: #121212;
+            --text-dark: #E0E0E0;
+            --glass-bg-dark: rgba(30, 30, 30, 0.7);
+            --glass-border-dark: rgba(255, 255, 255, 0.1);
+
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --glass-bg: var(--glass-bg-light);
+            --glass-border: var(--glass-border-light);
+            
+            --font-base: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --glass-bg: var(--glass-bg-dark);
+            --glass-border: var(--glass-border-dark);
+        }
+
+        [data-contrast="high"] {
+            --primary: #000000;
+            --secondary: #000000;
+            --accent: #FFFF00;
+            --glass-bg: #FFFFFF;
+            --text: #000000;
+            --bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        html { font-size: var(--font-base); }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+        
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-container { display: flex; height: 100vh; overflow: hidden; width: 100%; }
+        
+        .sidebar {
+            width: 250px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .profile-card { padding: 15px; text-align: center; }
+        .avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 10px; }
+        .progress-bar { width: 100%; height: 10px; background: #ddd; border-radius: 5px; margin-top: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.5s ease; }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 12px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--primary); color: white; }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .module-card { padding: 20px; cursor: pointer; position: relative; overflow: hidden; }
+        .module-card:hover { transform: translateY(-5px); }
+        .module-card.locked { opacity: 0.6; cursor: not-allowed; }
+        .module-card.locked::after { content: '\f023'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; color: var(--text); opacity: 0.3; }
+
+        .btn {
+            background: var(--secondary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif;
+        }
+        .btn:hover { background: var(--primary); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+        
+        .form-control {
+            width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif;
+        }
+
+        .accordion { cursor: pointer; padding: 15px; width: 100%; text-align: left; border: none; outline: none; transition: 0.4s; font-weight: bold; border-radius: 8px; margin-bottom: 5px; }
+        .panel { padding: 0 15px; background-color: transparent; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; margin-bottom: 10px; }
+        
+        .quiz-container { display: none; padding: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
+        .option-btn { padding: 15px; border-radius: 8px; border: 1px solid var(--primary); background: transparent; color: var(--text); cursor: pointer; text-align: left; }
+        .option-btn:hover { background: rgba(46, 125, 50, 0.1); }
+        .option-btn.selected { background: var(--primary); color: white; }
+
+        .badge-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;}
+        .badge { width: 50px; height: 50px; border-radius: 50%; background: gold; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; opacity: 0.3; filter: grayscale(100%); transition: all 0.3s; }
+        .badge.earned { opacity: 1; filter: grayscale(0%); box-shadow: 0 0 15px gold; }
+
+        .teacher-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .teacher-table th, .teacher-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        .teacher-table th { background-color: rgba(46, 125, 50, 0.1); color: var(--primary); font-weight: 600; }
+
+        #certificate { display: none; text-align: center; padding: 50px; background: white; color: black; border: 10px solid var(--primary); margin: 20px; border-radius: 10px;}
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-enter { animation: fadeIn 0.5s ease forwards; }
+
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
+        .modal-content { background: var(--bg); margin: 15% auto; padding: 20px; border-radius: 16px; width: 80%; max-width: 500px; text-align: center; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate, #certificate * { visibility: visible; }
+            #certificate { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 20px; border: none; }
+        }
+
+        @media (max-width: 768px) {
+            .app-container { flex-direction: column; }
+            .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; height: auto; padding: 10px; }
+            .nav-btn { flex: 1; min-width: 45%; text-align: center; justify-content: center; }
+            .main-content { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="app-container" style="justify-content: center; align-items: center; background: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;">
+    <div class="glass" style="width: 100%; max-width: 400px; padding: 30px; text-align: center; margin: 20px; background: rgba(255,255,255,0.85);">
+        <h1 style="color: var(--primary); margin-bottom: 25px; font-weight: 700;">MPI IPS KELAS VIII</h1>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+            <button class="btn" id="tab-siswa" style="flex:1; justify-content: center;" onclick="switchLogin('siswa')">Siswa</button>
+            <button class="btn" id="tab-guru" style="flex:1; justify-content: center; background: #757575;" onclick="switchLogin('guru')">Guru</button>
+        </div>
+
+        <div id="form-siswa" class="animate-enter">
+            <input type="text" id="login-nama" class="form-control" placeholder="Nama Lengkap" required>
+            <select id="login-kelas" class="form-control" required>
+                <option value="" disabled selected>-- Pilih Kelas --</option>
+                <option value="8.2">Kelas 8.2</option>
+                <option value="8.3">Kelas 8.3</option>
+                <option value="8.4">Kelas 8.4</option>
+                <option value="8.5">Kelas 8.5</option>
+            </select>
+            <button class="btn" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="doLoginSiswa()"><i class="fas fa-sign-in-alt"></i> Masuk Belajar</button>
+        </div>
+
+        <div id="form-guru" style="display: none;" class="animate-enter">
+            <input type="password" id="login-password" class="form-control" placeholder="Password Guru (guru123)" required>
+            <button class="btn" style="width: 100%; justify-content: center; background: var(--accent); margin-top: 10px;" onclick="doLoginGuru()"><i class="fas fa-chalkboard-teacher"></i> Masuk Dashboard</button>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-main" class="app-container" style="display: none;">
+    
+    <nav id="sidebar-siswa" class="sidebar glass" aria-label="Navigasi Utama">
+        <div class="profile-card glass">
+            <div class="avatar"><i class="fas fa-user-graduate"></i></div>
+            <h3 id="student-name">Siswa</h3>
+            <p style="font-size: 0.9rem; color: var(--secondary);">Kelas: <span id="student-kelas">8.X</span></p>
+            <p style="margin-top: 5px;">Level <span id="student-level" style="font-weight:bold;">1</span> | XP: <span id="student-xp" style="font-weight:bold;">0</span></p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overall-progress"></div>
+            </div>
+        </div>
+        
+        <button class="nav-btn active nav-item-siswa" onclick="navigate('dashboard')"><i class="fas fa-home"></i> Dashboard</button>
+        <button class="nav-btn nav-item-siswa" onclick="navigate('modules')"><i class="fas fa-book"></i> Modul Materi</button>
+        <button class="nav-btn nav-item-siswa" onclick="navigate('assessment')" id="nav-assessment" disabled><i class="fas fa-graduation-cap"></i> Assessment Akhir</button>
+        <button class="nav-btn nav-item-siswa" onclick="navigate('settings')"><i class="fas fa-cog"></i> Pengaturan</button>
+        <div style="flex-grow: 1;"></div>
+        <button class="nav-btn" onclick="logout()" style="background: rgba(220, 53, 69, 0.1); color: #dc3545;"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+    </nav>
+
+    <nav id="sidebar-guru" class="sidebar glass" aria-label="Navigasi Guru" style="display: none;">
+        <div class="profile-card glass">
+            <div class="avatar" style="background: var(--accent);"><i class="fas fa-chalkboard-teacher"></i></div>
+            <h3>Asrin Liise</h3>
+            <p style="font-size: 0.85rem; margin-top: 5px;">Guru IPS - SMPN 1 Manado</p>
+        </div>
+        
+        <button class="nav-btn active nav-item-guru" onclick="navigate('teacher')"><i class="fas fa-chart-line"></i> Pantau Siswa</button>
+        <div style="flex-grow: 1;"></div>
+        <button class="nav-btn" onclick="logout()" style="background: rgba(220, 53, 69, 0.1); color: #dc3545;"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+    </nav>
+
+    <main class="main-content">
+        
+        <section id="view-dashboard" class="animate-enter">
+            <h1 style="margin-bottom: 20px;">Selamat Datang, Penjelajah Nusantara!</h1>
+            <div class="glass" style="padding: 20px; margin-bottom: 20px;">
+                <h2>Pencapaian (Badges)</h2>
+                <div class="badge-grid" id="badge-container" style="margin-top: 15px;"></div>
+            </div>
+            <div class="grid-container" id="dashboard-stats">
+                <div class="glass" style="padding: 20px; text-align: center;">
+                    <h3><i class="fas fa-check-circle" style="color: var(--primary);"></i> Modul Selesai</h3>
+                    <p style="font-size: 2rem; font-weight: bold;" id="stat-completed">0/6</p>
+                </div>
+                <div class="glass" style="padding: 20px; text-align: center;">
+                    <h3><i class="fas fa-star" style="color: var(--accent);"></i> Rata-rata Nilai</h3>
+                    <p style="font-size: 2rem; font-weight: bold;" id="stat-avg">0</p>
+                </div>
+                <div class="glass" style="padding: 20px; text-align: center;">
+                    <h3><i class="fas fa-clock" style="color: var(--secondary);"></i> Waktu Belajar</h3>
+                    <p style="font-size: 2rem; font-weight: bold;" id="stat-time">0m</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-teacher" class="animate-enter" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 style="color: var(--primary);"><i class="fas fa-chart-line"></i> Rekapitulasi Belajar Siswa (Online)</h1>
+                <button class="btn" onclick="loadTeacherData()"><i class="fas fa-sync-alt"></i> Refresh Data</button>
+            </div>
+            <div class="glass" style="padding: 20px;">
+                <p>Data diambil langsung secara real-time dari Google Sheets.</p>
+                <div style="overflow-x: auto;">
+                    <table class="teacher-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Modul Selesai</th>
+                                <th>Rata-rata Nilai</th>
+                                <th>Waktu Belajar</th>
+                                <th>Level & XP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body">
+                            <tr><td colspan="6" style="text-align:center; padding: 20px;">Memuat data dari Google Sheets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-modules" style="display: none;">
+            <h1 style="margin-bottom: 20px;">Learning Path: Kondisi Geografis Indonesia</h1>
+            <div class="grid-container" id="module-grid"></div>
+        </section>
+
+        <section id="view-module-detail" style="display: none;" class="glass">
+            <div style="padding: 20px;">
+                <button class="btn" onclick="navigate('modules')" style="margin-bottom: 20px;"><i class="fas fa-arrow-left"></i> Kembali</button>
+                <div id="module-content-area"></div>
+            </div>
+        </section>
+
+        <section id="view-quiz" style="display: none;" class="glass quiz-container">
+            <h2 id="quiz-title" style="margin-bottom: 20px;">Kuis Modul</h2>
+            <div id="quiz-question-area"></div>
+            <button class="btn" id="btn-next-question" style="margin-top: 20px; display: none; width: 100%; justify-content: center;">Selanjutnya</button>
+            <button class="btn" id="btn-submit-quiz" style="margin-top: 20px; display: none; width: 100%; justify-content: center; background: var(--accent);">Selesai & Nilai</button>
+        </section>
+
+        <section id="view-settings" style="display: none;" class="glass animate-enter">
+            <div style="padding: 20px;">
+                <h2>Aksesibilitas & Pengaturan</h2>
+                <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+                    <label><input type="checkbox" id="toggle-dark" onchange="toggleDarkMode()"> Mode Gelap</label>
+                    <label><input type="checkbox" id="toggle-contrast" onchange="toggleHighContrast()"> High Contrast</label>
+                    <div>
+                        <label>Ukuran Huruf:</label>
+                        <button class="btn" onclick="changeFontSize(-1)">A-</button>
+                        <button class="btn" onclick="changeFontSize(1)">A+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificate">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" alt="Tut Wuri" style="width: 100px; opacity: 0.15; position: absolute; top: 20px; left: 20px;">
+            <h1 style="color: var(--primary); font-size: 3rem; margin-bottom: 10px;">SERTIFIKAT KELULUSAN</h1>
+            <h2 style="margin-bottom: 30px;">Mastery Learning IPS Kelas VIII</h2>
+            <p>Diberikan dengan bangga kepada:</p>
+            <h2 id="cert-name" style="font-size: 2.5rem; border-bottom: 2px solid black; display: inline-block; padding: 0 50px; margin: 10px 0;">Siswa</h2>
+            <h3 style="margin-bottom: 20px; color: var(--secondary);">Kelas: <span id="cert-kelas">8.X</span></h3>
+            <p>Telah berhasil menyelesaikan seluruh modul pembelajaran dengan luar biasa.</p>
+            <h3 style="margin-top: 20px; color: var(--primary);">Predikat: <span id="cert-predicate">Sangat Baik</span></h3>
+            <p style="margin-top: 10px;">Total Nilai Akhir: <span id="cert-score">0</span></p>
+            <div style="margin-top: 50px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div style="text-align: center;">
+                    <div style="width: 100px; height: 100px; border: 2px solid black; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; margin: 0 auto;">[QR Code]</div>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">Scan Verifikasi</p>
+                </div>
+                <div style="text-align: center;">
+                    <p id="cert-date">Manado, ...</p>
+                    <div style="font-family: 'Brush Script MT', cursive; font-size: 2.2rem; margin: 15px 0;">Asrin Liise</div>
+                    <p style="font-weight: bold;">Asrin Liise</p>
+                    <p style="font-size: 0.9rem;">Guru Pengampu IPS - SMPN 1 Manado</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="alertModal" class="modal">
+    <div class="modal-content glass">
+        <h2 id="modalTitle">Info</h2>
+        <p id="modalText" style="margin: 15px 0; font-size: 1.1rem;"></p>
+        <button class="btn" onclick="document.getElementById('alertModal').style.display='none'">Tutup</button>
+    </div>
+</div>
+
+<script>
+    // URL Web App Google Sheets Anda
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYIJLjX0vAbIfs3aHTofPfPQxKuSHzoOBD7eq5rbXHYGmSqVFrE5iPps5t675M2Y77/exec";
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function playSound(type) {
+        if (!audioCtx) audioCtx = new AudioContext();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        if (type === 'correct') {
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+            oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); 
+            gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'wrong') {
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+            oscillator.frequency.setValueAtTime(150, audioCtx.currentTime + 0.2);
+            gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'achievement') {
+            oscillator.type = 'square';
+            [440, 554, 659, 880].forEach((freq, i) => {
+                oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime + (i*0.1));
+            });
+            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.5);
+        }
+    }
+
+    const badgesDef = [
+        { id: 'b1', name: 'Explorer', icon: 'fa-compass', desc: 'Menyelesaikan Modul 1' },
+        { id: 'b2', name: 'Trade Master', icon: 'fa-ship', desc: 'Menyelesaikan Modul 2' },
+        { id: 'b3', name: 'Geography Hero', icon: 'fa-map-marked-alt', desc: 'Menyelesaikan Modul 3' },
+        { id: 'b4', name: 'Forest Expert', icon: 'fa-tree', desc: 'Menyelesaikan Modul 4' },
+        { id: 'b5', name: 'Mining Specialist', icon: 'fa-gem', desc: 'Menyelesaikan Modul 5' },
+        { id: 'b6', name: 'Indonesia Champion', icon: 'fa-crown', desc: 'Menyelesaikan Modul 6' }
+    ];
+
+    const appData = [
+        {
+            id: 1, title: "Pengaruh Kondisi Geografis Indonesia", time: "45 Menit", indicator: "Memahami letak geografis, astronomis, geologis serta dampaknya.",
+            contentHTML: `
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--primary);">
+                    <p>Negara Indonesia secara geografis terletak di antara dua benua, yaitu Benua Asia dan Benua Australia, serta di antara Samudra Hindia dan Samudra Pasifik.</p>
+                </div>
+                <button class="accordion glass">1. Letak Geologis & Dampaknya <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel"><p style="margin-top:10px;">Indonesia terletak pada pertemuan tiga lempeng dunia yang mengakibatkan banyaknya gunung berapi dan tingkat kerawanan gempa.</p></div>
+            `,
+            quiz: [
+                { type: "mcq", q: "Indonesia terletak di antara dua benua, yaitu...", options: ["Asia dan Eropa", "Asia dan Australia", "Afrika dan Australia", "Eropa dan Amerika"], a: 1 },
+                { type: "mcq", q: "Apa yang menyebabkan wilayah Indonesia banyak terdapat gunung berapi?", options: ["Tenaga eksogen dari angin", "Terletak pada pertemuan tiga lempeng dunia", "Iklim laut yang tinggi", "Curah hujan stabil"], a: 1 }
+            ]
+        },
+        {
+            id: 2, title: "Perdagangan karena Perbedaan Geografis", time: "30 Menit", indicator: "Memahami hubungan perbedaan geografis dengan perdagangan antardaerah.",
+            contentHTML: `
+                <div class="glass" style="padding: 15px; margin-bottom:15px;">
+                    <p>Perbedaan kondisi geografis antardaerah menyebabkan perbedaan potensi sumber daya alam, mendorong terjadinya perdagangan (contoh: Madura penghasil garam, Surabaya daerah industri).</p>
+                </div>
+            `,
+            quiz: [
+                { type: "mcq", q: "Mengapa Pulau Madura dan Surabaya melakukan perdagangan antardaerah?", options: ["Sama-sama daerah industri", "Perbedaan potensi sumber daya yang dimiliki", "Perbedaan iklim secara ekstrem", "Kebijakan pemerintah"], a: 1 },
+                { type: "mcq", q: "Jalur perdagangan laut kuno yang melewati Nusantara dikenal sebagai...", options: ["Jalur Sutra", "Jalur Rempah", "Jalur Khatulistiwa", "Tol Laut"], a: 0 }
+            ]
+        },
+        { id: 3, title: "Potensi SDA (Sumber Daya Alam)", time: "40 Menit", indicator: "Memahami klasifikasi SDA", contentHTML: "<p>SDA dibedakan menjadi yang dapat diperbarui (Hutan, Air) dan tidak dapat diperbarui (Batu Bara, Minyak Bumi).</p>", quiz: [{type: "mcq", q:"Contoh SDA yang tidak dapat diperbarui adalah...", options:["Air", "Hutan", "Batu bara", "Sinar matahari"], a:2}] },
+        { id: 4, title: "Keanekaragaman Hayati", time: "40 Menit", indicator: "Memahami pesebaran fauna", contentHTML: "<p>Fauna di Indonesia terbagi menjadi tipe Asiatis, Peralihan, dan Australis yang dipisahkan oleh Garis Wallace dan Garis Weber.</p>", quiz: [{type: "mcq", q:"Garis khayal yang memisahkan fauna Asiatis dan Peralihan adalah...", options:["Garis Khatulistiwa", "Garis Weber", "Garis Wallace", "Garis Lintang"], a:2}] },
+        { id: 5, title: "Sumber Daya Tambang", time: "30 Menit", indicator: "Memahami tahap pertambangan", contentHTML: "<p>Tahap pertambangan: Penyelidikan Umum -> Eksplorasi -> Studi Kelayakan -> Penambangan -> Pengolahan.</p>", quiz: [{type: "mcq", q:"Tahap penilaian kelayakan ekonomi dari potensi tambang disebut...", options:["Eksplorasi", "Studi Kelayakan", "Reklamasi", "Pengolahan"], a:1}] },
+        { id: 6, title: "Pelestarian Lingkungan", time: "30 Menit", indicator: "Memahami konsep ekonomi hijau", contentHTML: "<p>Ekonomi hijau adalah pembangunan yang meningkatkan kesejahteraan manusia sekaligus mengurangi risiko lingkungan secara signifikan.</p>", quiz: [{type: "mcq", q:"Tujuan dari Ekonomi Hijau adalah...", options:["Meningkatkan emisi karbon", "Eksploitasi hutan besar-besaran", "Kesejahteraan naik & kerusakan alam berkurang", "Fokus keuntungan pabrik saja"], a:2}] }
+    ];
+
+    const assessmentQuiz = [
+        { type: "mcq", q: "Letak Indonesia di antara tiga lempeng bumi menyebabkan tingginya potensi bencana alam berupa...", options: ["Kekeringan", "Banjir", "Gempa bumi", "Angin topan"], a: 2 },
+        { type: "mcq", q: "Garis Weber memisahkan penyebaran fauna wilayah...", options: ["Asiatis & Peralihan", "Peralihan & Australis", "Asiatis & Australis", "Barat & Timur"], a: 1 },
+        { type: "mcq", q: "Salah satu contoh komoditas ekspor andalan non-migas Indonesia adalah...", options: ["Gandum", "Karet", "Kurma", "Batu Es"], a: 1 },
+        { type: "mcq", q: "Pengolongan sumber daya alam berdasarkan kelestariannya membagi SDA menjadi...", options: ["Hayati dan Non-Hayati", "Dapat diperbarui dan Tidak", "Darat dan Laut", "Mineral dan Gas"], a: 1 }
+    ];
+
+    let currentUserRole = null;
+    let state = null;
+
+    const defaultStudentState = {
+        name: '', kelas: '', xp: 0, level: 1, modulesCompleted: [], badges: [], studyTime: 0, avgScore: 0, settings: { dark: false, contrast: false, fontSize: 16 }
+    };
+
+    // Sinkronisasi Kirim Data ke Google Sheets
+    function saveDB() {
+        if (currentUserRole === 'siswa' && state && state.id) {
+            updateDashboardSiswaUI();
+            
+            // Kirim data secara background menggunakan Fetch API
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(state)
+            }).catch(err => console.log("Gagal sinkronisasi data:", err));
+        }
+    }
+
+    function switchLogin(role) {
+        if(role === 'siswa') {
+            document.getElementById('form-siswa').style.display = 'block';
+            document.getElementById('form-guru').style.display = 'none';
+            document.getElementById('tab-siswa').style.background = 'var(--secondary)';
+            document.getElementById('tab-guru').style.background = '#757575';
+        } else {
+            document.getElementById('form-siswa').style.display = 'none';
+            document.getElementById('form-guru').style.display = 'block';
+            document.getElementById('tab-guru').style.background = 'var(--secondary)';
+            document.getElementById('tab-siswa').style.background = '#757575';
+        }
+    }
+
+    function doLoginSiswa() {
+        const nama = document.getElementById('login-nama').value.trim();
+        const kelas = document.getElementById('login-kelas').value;
+
+        if(!nama || !kelas) {
+            alert('Harap isi Nama dan Kelas terlebih dahulu!');
+            return;
+        }
+
+        const studentId = (nama + "_" + kelas).toLowerCase().replace(/\s+/g, '');
+        
+        // Ambil data lokal/default sementara
+        state = JSON.parse(JSON.stringify(defaultStudentState));
+        state.name = nama;
+        state.kelas = kelas;
+        state.id = studentId;
+
+        currentUserRole = 'siswa';
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-main').style.display = 'flex';
+        document.getElementById('sidebar-siswa').style.display = 'flex';
+        document.getElementById('sidebar-guru').style.display = 'none';
+        
+        applySettings();
+        navigate('dashboard');
+        saveDB(); // Catat login awal ke spreadsheet
+    }
+
+    function doLoginGuru() {
+        const pass = document.getElementById('login-password').value;
+        if(pass !== 'guru123') {
+            alert('Password Guru Salah! Gunakan: guru123');
+            return;
+        }
+
+        currentUserRole = 'guru';
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-main').style.display = 'flex';
+        document.getElementById('sidebar-siswa').style.display = 'none';
+        document.getElementById('sidebar-guru').style.display = 'flex';
+
+        navigate('teacher');
+    }
+
+    function logout() {
+        currentUserRole = null;
+        state = null;
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('app-main').style.display = 'none';
+        document.getElementById('login-nama').value = '';
+        document.getElementById('login-kelas').value = '';
+        document.getElementById('login-password').value = '';
+    }
+
+    setInterval(() => {
+        if(currentUserRole === 'siswa' && state) {
+            state.studyTime += 1;
+            if(state.studyTime % 60 === 0) saveDB(); // Kirim data setiap 1 menit belajar
+        }
+    }, 1000);
+
+    function addXP(amount) {
+        state.xp += amount;
+        let newLevel = Math.floor(state.xp / 100) + 1;
+        if (newLevel > state.level) {
+            state.level = newLevel;
+            playSound('achievement');
+            showModal("Naik Level!", `Selamat! Anda naik ke Level ${state.level}! 🎉`);
+            triggerConfetti();
+        }
+        saveDB();
+    }
+
+    function awardBadge(badgeId) {
+        if(!state.badges.includes(badgeId)) {
+            state.badges.push(badgeId);
+            const b = badgesDef.find(x => x.id === badgeId);
+            playSound('achievement');
+            showModal("Badge Baru!", `Selamat! Anda mendapatkan badge: ${b.name} 🏅`);
+            saveDB();
+        }
+    }
+
+    function applySettings() {
+        if(!state) return;
+        document.documentElement.style.setProperty('--font-base', `${state.settings.fontSize}px`);
+        if(state.settings.dark) document.body.setAttribute('data-theme', 'dark');
+        else document.body.removeAttribute('data-theme');
+        
+        if(state.settings.contrast) document.body.setAttribute('data-contrast', 'high');
+        else document.body.removeAttribute('data-contrast');
+
+        const tD = document.getElementById('toggle-dark');
+        const tC = document.getElementById('toggle-contrast');
+        if(tD) tD.checked = state.settings.dark;
+        if(tC) tC.checked = state.settings.contrast;
+    }
+
+    function toggleDarkMode() { if(state){ state.settings.dark = !state.settings.dark; applySettings(); saveDB(); } }
+    function toggleHighContrast() { if(state){ state.settings.contrast = !state.settings.contrast; applySettings(); saveDB(); } }
+    function changeFontSize(val) { if(state){ state.settings.fontSize += val; applySettings(); saveDB(); } }
+
+    function navigate(view) {
+        document.querySelectorAll('main > section').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        
+        if(view === 'dashboard' && currentUserRole === 'siswa') {
+            document.getElementById('view-dashboard').style.display = 'block';
+            document.querySelector('.nav-item-siswa[onclick="navigate(\'dashboard\')"]').classList.add('active');
+            updateDashboardSiswaUI();
+        } else if (view === 'modules' && currentUserRole === 'siswa') {
+            document.getElementById('view-modules').style.display = 'block';
+            document.querySelector('.nav-item-siswa[onclick="navigate(\'modules\')"]').classList.add('active');
+            renderModules();
+        } else if (view === 'settings' && currentUserRole === 'siswa') {
+            document.getElementById('view-settings').style.display = 'block';
+            document.querySelector('.nav-item-siswa[onclick="navigate(\'settings\')"]').classList.add('active');
+        } else if (view === 'assessment' && currentUserRole === 'siswa') {
+            startAssessment();
+        } else if (view === 'teacher' && currentUserRole === 'guru') {
+            document.getElementById('view-teacher').style.display = 'block';
+            document.querySelector('.nav-item-guru[onclick="navigate(\'teacher\')"]').classList.add('active');
+            loadTeacherData();
+        }
+    }
+
+    function updateDashboardSiswaUI() {
+        if(!state) return;
+        document.getElementById('student-name').innerText = state.name;
+        document.getElementById('student-kelas').innerText = "Kelas " + state.kelas;
+        document.getElementById('student-xp').innerText = state.xp;
+        document.getElementById('student-level').innerText = state.level;
+        document.getElementById('stat-completed').innerText = `${state.modulesCompleted.length}/6`;
+        document.getElementById('stat-avg').innerText = state.avgScore;
+        document.getElementById('stat-time').innerText = Math.floor(state.studyTime / 60) + "m";
+        
+        const prog = (state.modulesCompleted.length / 6) * 100;
+        document.getElementById('overall-progress').style.width = prog + '%';
+
+        const bc = document.getElementById('badge-container');
+        bc.innerHTML = '';
+        badgesDef.forEach(b => {
+            const hasBadge = state.badges.includes(b.id);
+            bc.innerHTML += `<div class="badge ${hasBadge ? 'earned' : ''}" title="${b.desc}"><i class="fas ${b.icon}"></i></div>`;
+        });
+
+        document.getElementById('nav-assessment').disabled = state.modulesCompleted.length < 6;
+    }
+
+    // Mengambil data siswa untuk Dashboard Guru dari Google Sheets
+    function loadTeacherData() {
+        const tbody = document.getElementById('teacher-table-body');
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px;">Mengambil data terbaru dari Google Sheets...</td></tr>';
+        
+        fetch(SCRIPT_URL)
+            .then(response => response.json())
+            .then(data => {
+                tbody.innerHTML = '';
+                if(!data || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; font-style: italic;">Belum ada data siswa yang terekam.</td></tr>';
+                    return;
+                }
+
+                data.sort((a, b) => {
+                    if(a.kelas !== b.kelas) return a.kelas.localeCompare(b.kelas);
+                    return a.name.localeCompare(b.name);
+                });
+
+                data.forEach(s => {
+                    const sTime = Math.floor(s.studyTime / 60) + ' Menit';
+                    const progress = (s.modCompleted / 6) * 100;
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td style="font-weight: 600;">${s.name}</td>
+                            <td><span style="background: var(--secondary); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem;">${s.kelas}</span></td>
+                            <td>
+                                <div style="background:#e0e0e0; border-radius:5px; width:100%; height:10px; margin-bottom: 5px; overflow:hidden;">
+                                    <div style="background:var(--accent); width:${progress}%; height:100%;"></div>
+                                </div>
+                                <small>${s.modCompleted} dari 6 Modul</small>
+                            </td>
+                            <td><strong style="color: ${s.avgScore >= 80 ? 'var(--primary)' : '#dc3545'}">${s.avgScore}</strong></td>
+                            <td>${sTime}</td>
+                            <td>Lv. ${s.level} <br><small>(${s.xp} XP)</small></td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(err => {
+                console.error(err);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; color: red;">Gagal memuat data. Periksa koneksi internet atau deployment Apps Script.</td></tr>';
+            });
+    }
+
+    function showModal(title, text) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalText').innerText = text;
+        document.getElementById('alertModal').style.display = 'block';
+    }
+
+    function renderModules() {
+        const grid = document.getElementById('module-grid');
+        grid.innerHTML = '';
+        appData.forEach((mod, index) => {
+            let isLocked = index > 0 && !state.modulesCompleted.includes(appData[index-1].id);
+            let isDone = state.modulesCompleted.includes(mod.id);
+
+            grid.innerHTML += `
+                <div class="glass module-card ${isLocked ? 'locked' : ''}" onclick="${isLocked ? `showModal('Terkunci', 'Selesaikan Modul ${mod.id-1} terlebih dahulu!')` : `openModule(${mod.id})`}">
+                    <h2 style="color:var(--primary)">Modul ${mod.id}</h2>
+                    <h3 style="margin: 10px 0;">${mod.title}</h3>
+                    <p style="font-size:0.9rem;"><i class="fas fa-clock"></i> ${mod.time}</p>
+                    ${isDone ? '<span style="color:var(--primary); font-weight:bold; position:absolute; top:15px; right:15px;"><i class="fas fa-check-circle fa-lg"></i></span>' : ''}
+                </div>
+            `;
+        });
+    }
+
+    function openModule(id) {
+        const mod = appData.find(x => x.id === id);
+        document.getElementById('view-modules').style.display = 'none';
+        const detail = document.getElementById('view-module-detail');
+        detail.style.display = 'block';
+        detail.classList.add('animate-enter');
+        
+        let html = `
+            <h1 style="color:var(--primary); margin-bottom:10px;">Modul ${mod.id}: ${mod.title}</h1>
+            <div style="background: rgba(255,143,0,0.15); padding:15px; border-radius:8px; margin-bottom:20px; border-left: 5px solid var(--accent);">
+                <strong><i class="fas fa-bullseye"></i> Indikator:</strong> ${mod.indicator}
+            </div>
+            ${mod.contentHTML}
+            <div style="text-align:center; margin-top:40px; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+                <button class="btn" style="background:var(--accent); font-size: 1.1rem; padding: 12px 25px;" onclick="startQuiz(${mod.id})"><i class="fas fa-gamepad"></i> Mulai Kuis Modul</button>
+            </div>
+        `;
+        document.getElementById('module-content-area').innerHTML = html;
+        
+        var acc = document.getElementsByClassName("accordion");
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].onclick = function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                panel.style.maxHeight ? panel.style.maxHeight = null : panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        }
+    }
+
+    let currentQuiz = [], currentQIndex = 0, currentScore = 0, currentModId = 0, isAssessment = false;
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    function startQuiz(moduleId) {
+        isAssessment = false;
+        currentModId = moduleId;
+        const mod = appData.find(x => x.id === moduleId);
+        currentQuiz = JSON.parse(JSON.stringify(mod.quiz));
+        shuffleArray(currentQuiz);
+        currentQIndex = 0; currentScore = 0;
+        
+        document.getElementById('view-module-detail').style.display = 'none';
+        document.getElementById('view-quiz').style.display = 'block';
+        document.getElementById('quiz-title').innerText = `Kuis Modul ${moduleId}`;
+        renderQuestion();
+    }
+
+    function startAssessment() {
+        isAssessment = true;
+        currentQuiz = JSON.parse(JSON.stringify(assessmentQuiz));
+        shuffleArray(currentQuiz);
+        currentQIndex = 0; currentScore = 0;
+
+        document.querySelectorAll('main > section').forEach(el => el.style.display = 'none');
+        document.getElementById('view-quiz').style.display = 'block';
+        document.getElementById('quiz-title').innerText = `Assessment Akhir Keseluruhan`;
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const qData = currentQuiz[currentQIndex];
+        let html = `<h3 style="color: var(--secondary);">Pertanyaan ${currentQIndex + 1} dari ${currentQuiz.length}</h3>
+                    <p style="font-size: 1.2rem; margin-top: 15px; font-weight: 600;">${qData.q}</p>
+                    <div class="options-grid">`;
+        
+        let opts = qData.options.map((opt, idx) => ({text: opt, originalIndex: idx}));
+        shuffleArray(opts);
+
+        opts.forEach(opt => {
+            html += `<button class="option-btn" onclick="selectOption(this, ${opt.originalIndex}, ${qData.a})">${opt.text}</button>`;
+        });
+        html += `</div>`;
+        
+        document.getElementById('quiz-question-area').innerHTML = html;
+        document.getElementById('btn-next-question').style.display = 'none';
+        document.getElementById('btn-submit-quiz').style.display = 'none';
+    }
+
+    window.selectOption = function(btnElement, selectedIdx, correctIdx) {
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true);
+        btnElement.classList.add('selected');
+
+        if(selectedIdx === correctIdx) {
+            btnElement.style.background = 'var(--primary)';
+            btnElement.style.color = 'white';
+            playSound('correct');
+            currentScore += (100 / currentQuiz.length); 
+        } else {
+            btnElement.style.background = '#dc3545';
+            btnElement.style.color = 'white';
+            playSound('wrong');
+            btns.forEach(b => {
+                if(b.onclick.toString().includes(` ${correctIdx},`)) {
+                    b.style.border = '2px solid var(--primary)';
+                    b.style.background = 'rgba(46, 125, 50, 0.1)';
+                }
+            });
+        }
+
+        if(currentQIndex < currentQuiz.length - 1) {
+            document.getElementById('btn-next-question').style.display = 'flex';
+            document.getElementById('btn-next-question').onclick = () => {
+                currentQIndex++;
+                renderQuestion();
+            };
+        } else {
+            document.getElementById('btn-submit-quiz').style.display = 'flex';
+            document.getElementById('btn-submit-quiz').onclick = finishQuiz;
+        }
+    };
+
+    function finishQuiz() {
+        document.getElementById('view-quiz').style.display = 'none';
+        currentScore = Math.round(currentScore);
+
+        if(isAssessment) {
+            if(currentScore >= 80) {
+                generateCertificate(currentScore);
+            } else {
+                showModal("Hasil Assessment", `Nilai Anda: ${currentScore}. Belum memenuhi standar KKM (80). Silakan baca ulang materi dan coba lagi.`);
+                navigate('dashboard');
+            }
+        } else {
+            if(currentScore >= 80) {
+                if(!state.modulesCompleted.includes(currentModId)) {
+                    state.modulesCompleted.push(currentModId);
+                    addXP(100);
+                    awardBadge(`b${currentModId}`);
+                    state.avgScore = Math.round(((state.avgScore * (state.modulesCompleted.length - 1)) + currentScore) / state.modulesCompleted.length);
+                    saveDB(); // Kirim data terbaru ke Sheets
+                }
+                triggerConfetti();
+                showModal("Luar Biasa!", `Nilai Anda: ${currentScore}. Anda LULUS Modul ${currentModId}!`);
+            } else {
+                showModal("Belum Lulus", `Nilai Anda: ${currentScore}. Belum mencapai KKM (80). Pelajari kembali modul ini.`);
+            }
+            navigate('modules');
+        }
+    }
+
+    function generateCertificate(score) {
+        document.querySelectorAll('main > section').forEach(el => el.style.display = 'none');
+        const cert = document.getElementById('certificate');
+        cert.style.display = 'block';
+        
+        document.getElementById('cert-name').innerText = state.name;
+        document.getElementById('cert-kelas').innerText = "Kelas " + state.kelas;
+        document.getElementById('cert-score').innerText = score;
+        document.getElementById('cert-predicate').innerText = score >= 90 ? "Sangat Baik" : "Baik";
+        
+        const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        let d = new Date();
+        document.getElementById('cert-date').innerText = `Manado, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+        
+        playSound('achievement');
+        triggerConfetti();
+
+        setTimeout(() => {
+            if(confirm("Apakah Anda ingin mencetak/menyimpan PDF sertifikat sekarang?")) {
+                window.print();
+            }
+        }, 1500);
+    }
+
+    function triggerConfetti() {
+        for(let i=0; i<30; i++) {
+            let conf = document.createElement('div');
+            conf.style.position = 'fixed';
+            conf.style.width = '12px';
+            conf.style.height = '12px';
+            conf.style.backgroundColor = ['#FF8F00', '#2E7D32', '#1565C0', '#e74c3c'][Math.floor(Math.random()*4)];
+            conf.style.left = Math.random() * 100 + 'vw';
+            conf.style.top = '-10px';
+            conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            conf.style.zIndex = '9999';
+            conf.style.animation = `fadeIn ${Math.random()*1.5 + 1}s linear forwards`;
+            document.body.appendChild(conf);
+            
+            let start = Date.now();
+            let timer = setInterval(() => {
+                let timePassed = Date.now() - start;
+                if (timePassed >= 2500) { clearInterval(timer); conf.remove(); return; }
+                conf.style.top = (timePassed / 1.5) + 'px';
+                conf.style.transform = `rotate(${timePassed}deg)`;
+            }, 20);
+        }
+    }
+</script>
+</body>
+</html>
