@@ -13,12 +13,12 @@
             --accent: #FF8F00; 
             --bg-light: #F5F7FA;
             --text-light: #333333;
-            --glass-bg-light: rgba(255, 255, 255, 0.7);
+            --glass-bg-light: rgba(255, 255, 255, 0.75);
             --glass-border-light: rgba(255, 255, 255, 0.5);
             
             --bg-dark: #121212;
             --text-dark: #E0E0E0;
-            --glass-bg-dark: rgba(30, 30, 30, 0.7);
+            --glass-bg-dark: rgba(30, 30, 30, 0.75);
             --glass-border-dark: rgba(255, 255, 255, 0.1);
 
             --bg: var(--bg-light);
@@ -68,7 +68,7 @@
         .app-container { display: flex; height: 100vh; overflow: hidden; width: 100%; }
         
         .sidebar {
-            width: 250px;
+            width: 260px;
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -119,9 +119,11 @@
             width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif;
         }
 
-        .accordion { cursor: pointer; padding: 15px; width: 100%; text-align: left; border: none; outline: none; transition: 0.4s; font-weight: bold; border-radius: 8px; margin-bottom: 5px; }
-        .panel { padding: 0 15px; background-color: transparent; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; margin-bottom: 10px; }
+        .accordion { cursor: pointer; padding: 15px; width: 100%; text-align: left; border: none; outline: none; transition: 0.4s; font-weight: bold; border-radius: 8px; margin-bottom: 5px; background: rgba(0,0,0,0.03); }
+        .panel { padding: 0 15px; background-color: transparent; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; margin-bottom: 10px; line-height: 1.6; }
         
+        .module-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
         .quiz-container { display: none; padding: 20px; }
         .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
         .option-btn { padding: 15px; border-radius: 8px; border: 1px solid var(--primary); background: transparent; color: var(--text); cursor: pointer; text-align: left; }
@@ -344,7 +346,6 @@
 </div>
 
 <script>
-    // URL Web App Google Sheets Anda
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYIJLjX0vAbIfs3aHTofPfPQxKuSHzoOBD7eq5rbXHYGmSqVFrE5iPps5t675M2Y77/exec";
 
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -394,44 +395,234 @@
         { id: 'b6', name: 'Indonesia Champion', icon: 'fa-crown', desc: 'Menyelesaikan Modul 6' }
     ];
 
+    // MATERI DIPERKAYA MENDALAM DENGAN GAMBAR ILUSTRASI & PARAGRAF KAYA (MODUL 1-6)
     const appData = [
         {
-            id: 1, title: "Pengaruh Kondisi Geografis Indonesia", time: "45 Menit", indicator: "Memahami letak geografis, astronomis, geologis serta dampaknya.",
+            id: 1, 
+            title: "Pengaruh Kondisi Geografis Indonesia", 
+            time: "45 Menit", 
+            indicator: "Menganalisis letak geografis, astronomis, geologis, dan keragaman bentuk muka bumi.",
             contentHTML: `
+                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80" alt="Peta Indonesia" class="module-img">
                 <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--primary);">
-                    <p>Negara Indonesia secara geografis terletak di antara dua benua, yaitu Benua Asia dan Benua Australia, serta di antara Samudra Hindia dan Samudra Pasifik.</p>
+                    <p>Secara astronomis, wilayah Negara Kesatuan Republik Indonesia terletak di antara 6°LU - 11°LS dan 95°BT - 141°BT. Posisi astronomis ini menempatkan Indonesia sepenuhnya di kawasan beriklim tropis, yang dicirikan oleh suhu udara yang hangat sepanjang tahun, tingginya tingkat kelembapan udara, serta kelimpahan curah hujan. Kondisi iklim tropis ini sangat mendukung kesuburan berbagai jenis tanaman pertanian dan menjaga kelangsungan ekosistem hutan hujan tropis yang lebat[cite: 1].</p>
                 </div>
-                <button class="accordion glass">1. Letak Geologis & Dampaknya <i class="fas fa-chevron-down" style="float:right;"></i></button>
-                <div class="panel"><p style="margin-top:10px;">Indonesia terletak pada pertemuan tiga lempeng dunia yang mengakibatkan banyaknya gunung berapi dan tingkat kerawanan gempa.</p></div>
+                <button class="accordion glass">1. Letak Geografis & Batas Wilayah <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Secara geografis, posisi Indonesia berada di antara dua benua besar, yaitu Benua Asia di sebelah utara dan Benua Australia di sebelah selatan, serta diapit oleh dua samudra utama dunia, yakni Samudra Hindia di barat dan selatan serta Samudra Pasifik di timur. Letak silang strategis ini menjadikan Indonesia sebagai poros maritim dunia serta jalur lintasan utama pelayaran dan perdagangan internasional sejak masa lampau hingga saat ini[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Letak Geologis & Tenaga Pembentuk Muka Bumi <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Secara geologis, wilayah Indonesia berada pada jalur pertemuan tiga lempeng tektonik dunia yang aktif, yaitu Lempeng Eurasia, Lempeng Indo-Australia, dan Lempeng Pasifik. Interaksi antarlempeng ini memicu tingginya aktivitas vulkanik dan kegempaan, sekaligus melimpahnya cadangan mineral. Selain itu, bentuk relief muka bumi Indonesia yang bervariasi terbentuk akibat kombinasi tenaga endogen (dari dalam bumi) dan tenaga eksogen (dari luar bumi)[cite: 1].</p>
+                </div>
             `,
             quiz: [
-                { type: "mcq", q: "Indonesia terletak di antara dua benua, yaitu...", options: ["Asia dan Eropa", "Asia dan Australia", "Afrika dan Australia", "Eropa dan Amerika"], a: 1 },
-                { type: "mcq", q: "Apa yang menyebabkan wilayah Indonesia banyak terdapat gunung berapi?", options: ["Tenaga eksogen dari angin", "Terletak pada pertemuan tiga lempeng dunia", "Iklim laut yang tinggi", "Curah hujan stabil"], a: 1 }
+                { type: "mcq", q: "Secara astronomis, wilayah Indonesia terletak di antara...", options: ["6°LU - 11°LS dan 95°BT - 141°BT", "5°LU - 10°LS dan 90°BT - 135°BT", "10°LU - 5°LS dan 100°BT - 150°BT", "1°LU - 20°LS dan 95°BT - 140°BT"], a: 0 },
+                { type: "tf", q: "Letak geografis Indonesia berada di antara Benua Asia dan Benua Afrika.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Samudra yang mengapit wilayah Indonesia di sebelah barat dan selatan adalah...", options: ["Samudra Pasifik", "Samudra Atlantik", "Samudra Hindia", "Samudra Arktik"], a: 2 },
+                { type: "tf", q: "Pertemuan tiga lempeng dunia di wilayah Indonesia menyebabkan tingginya aktivitas gempa bumi dan vulkanisme.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Tenaga yang berasal dari dalam bumi dan bersifat membangun atau membentuk relief permukaan bumi disebut...", options: ["Tenaga eksogen", "Tenaga endogen", "Tenaga meteorologi", "Tenaga atmosfer"], a: 1 },
+                { type: "tf", q: "Pelapukan batuan oleh air hujan dan angin termasuk contoh dari tenaga endogen.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Akibat letak astronomisnya, wilayah Indonesia secara umum beriklim...", options: ["Subtropis", "Sedang", "Tropis", "Kutub"], a: 2 },
+                { type: "tf", q: "Pembagian tiga zona waktu di Indonesia (WIB, WITA, WIT) dipengaruhi oleh letak garis bujur.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Keuntungan utama dari letak geografis Indonesia di jalur silang dunia adalah...", options: ["Terisolasi dari pengaruh luar", "Mudah menjadi pusat perdagangan dan pelayaran internasional", "Hanya bergantung pada satu musim saja", "Sulit diakses oleh bangsa lain"], a: 1 },
+                { type: "tf", q: "Tanah di Indonesia pada umumnya sangat subur karena banyak mengandung abu vulkanik dari aktivitas gunung berapi.", options: ["Benar", "Salah"], a: 0 }
             ]
         },
         {
-            id: 2, title: "Perdagangan karena Perbedaan Geografis", time: "30 Menit", indicator: "Memahami hubungan perbedaan geografis dengan perdagangan antardaerah.",
+            id: 2, 
+            title: "Perdagangan karena Perbedaan Geografis", 
+            time: "30 Menit", 
+            indicator: "Menganalisis hubungan kondisi geografis dengan aktivitas perdagangan antardaerah[cite: 1].",
             contentHTML: `
-                <div class="glass" style="padding: 15px; margin-bottom:15px;">
-                    <p>Perbedaan kondisi geografis antardaerah menyebabkan perbedaan potensi sumber daya alam, mendorong terjadinya perdagangan (contoh: Madura penghasil garam, Surabaya daerah industri).</p>
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" alt="Perdagangan Pelabuhan" class="module-img">
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--secondary);">
+                    <p>Kondisi geografis yang membentang luas dari Sabang sampai Merauke melahirkan karakteristik topografi, jenis tanah, serta iklim mikro yang sangat bervariasi di tiap daerah. Variasi wilayah ini memicu spesialisasi produksi lokal, di mana suatu kawasan dataran tinggi mampu menghasilkan komoditas hortikultura berkualitas, sementara kawasan pesisir menghasilkan komoditas perikanan laut dan garam melimpah[cite: 1]. Perbedaan spasial ini menjadi motor penggerak dinamika ekonomi kerakyatan.</p>
+                </div>
+                <button class="accordion glass">1. Dinamika Perdagangan Antardaerah & Antarwilayah <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Perdagangan antardaerah muncul karena adanya hukum penawaran dan permintaan spasial akibat ketimpangan potensi sumber daya alam lokal. Wilayah yang mengalami surplus komoditas tertentu akan menyalurkan kelebihan produknya ke wilayah lain yang mengalami defisit. Jaringan distribusi logistik nasional yang handal, baik melalui jalur darat, pelabuhan penyeberangan antarpulau, hingga bandara udara, memastikan kelancaran arus barang demi terciptanya stabilitas harga dan kesejahteraan sosial masyarakat secara merata di seluruh pelosok nusantara[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Peran Jalur Maritim & Komoditas Unggulan <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Sejak era kerajaan nusantara kuno hingga era modern globalisasi saat ini, letak geografis Indonesia yang bercorak kepulauan telah menempatkan sektor pelayaran niaga dan pelabuhan laut sebagai urat nadi perekonomian utama. Berbagai komoditas unggulan seperti hasil perkebunan kelapa sawit, karet, kopi, produk perikanan laut, hingga komoditas pertambangan tidak hanya diperjualbelikan antarprovinsi di dalam negeri, namun juga diekspor ke pasar global untuk mendatangkan devisa negara yang besar[cite: 1].</p>
                 </div>
             `,
             quiz: [
-                { type: "mcq", q: "Mengapa Pulau Madura dan Surabaya melakukan perdagangan antardaerah?", options: ["Sama-sama daerah industri", "Perbedaan potensi sumber daya yang dimiliki", "Perbedaan iklim secara ekstrem", "Kebijakan pemerintah"], a: 1 },
-                { type: "mcq", q: "Jalur perdagangan laut kuno yang melewati Nusantara dikenal sebagai...", options: ["Jalur Sutra", "Jalur Rempah", "Jalur Khatulistiwa", "Tol Laut"], a: 0 }
+                { type: "mcq", q: "Faktor utama penyebab terjadinya perdagangan antardaerah adalah...", options: ["Kesamaan sumber daya alam tiap wilayah", "Perbedaan potensi komoditas akibat kondisi geografis", "Jumlah penduduk yang selalu sama", "Larangan melakukan ekspor impor"], a: 1 },
+                { type: "tf", q: "Wilayah dataran tinggi umumnya mendistribusikan sayur-mayur ke wilayah perkotaan atau dataran rendah.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Pulau di Indonesia yang terkenal sebagai salah satu sentra produsen garam rakyat adalah...", options: ["Pulau Madura", "Pulau Bali", "Pulau Mentawai", "Pulau Buru"], a: 0 },
+                { type: "tf", q: "Perdagangan antarnegara tidak dipengaruhi sama sekali oleh letak geografis.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Jalur pelayaran kuno yang menghubungkan Nusantara dengan dunia luar sejak dahulu sering disebut sebagai...", options: ["Jalur Kereta Cepat", "Jalur Rempah dan Sutra", "Jalur Lingkar Utara", "Jalur Khatulistiwa"], a: 1 },
+                { type: "tf", q: "Komoditas ekspor non-migas Indonesia salah satunya mencakup produk kelapa sawit dan karet.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Kegiatan menyalurkan barang dari produsen ke konsumen antarpulau dinamakan...", options: ["Distribusi antardaerah", "Konsumsi tertutup", "Impor murni", "Monopoli mutlak"], a: 0 },
+                { type: "tf", q: "Daerah pesisir pantai biasanya surplus produk hasil perikanan laut.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Apa peran penting pelabuhan laut dalam perdagangan antarwilayah di Indonesia?", options: ["Sebagai tempat parkir kapal pesiar semata", "As simpul penghubung distribusi logistik antarpulau", "Sebagai pusat pabrik tekstil", "Sebagai kawasan cagar alam"], a: 1 },
+                { type: "tf", q: "Perbedaan geografis menghambat segala bentuk kerja sama ekonomi antarwarga.", options: ["Benar", "Salah"], a: 1 }
             ]
         },
-        { id: 3, title: "Potensi SDA (Sumber Daya Alam)", time: "40 Menit", indicator: "Memahami klasifikasi SDA", contentHTML: "<p>SDA dibedakan menjadi yang dapat diperbarui (Hutan, Air) dan tidak dapat diperbarui (Batu Bara, Minyak Bumi).</p>", quiz: [{type: "mcq", q:"Contoh SDA yang tidak dapat diperbarui adalah...", options:["Air", "Hutan", "Batu bara", "Sinar matahari"], a:2}] },
-        { id: 4, title: "Keanekaragaman Hayati", time: "40 Menit", indicator: "Memahami pesebaran fauna", contentHTML: "<p>Fauna di Indonesia terbagi menjadi tipe Asiatis, Peralihan, dan Australis yang dipisahkan oleh Garis Wallace dan Garis Weber.</p>", quiz: [{type: "mcq", q:"Garis khayal yang memisahkan fauna Asiatis dan Peralihan adalah...", options:["Garis Khatulistiwa", "Garis Weber", "Garis Wallace", "Garis Lintang"], a:2}] },
-        { id: 5, title: "Sumber Daya Tambang", time: "30 Menit", indicator: "Memahami tahap pertambangan", contentHTML: "<p>Tahap pertambangan: Penyelidikan Umum -> Eksplorasi -> Studi Kelayakan -> Penambangan -> Pengolahan.</p>", quiz: [{type: "mcq", q:"Tahap penilaian kelayakan ekonomi dari potensi tambang disebut...", options:["Eksplorasi", "Studi Kelayakan", "Reklamasi", "Pengolahan"], a:1}] },
-        { id: 6, title: "Pelestarian Lingkungan", time: "30 Menit", indicator: "Memahami konsep ekonomi hijau", contentHTML: "<p>Ekonomi hijau adalah pembangunan yang meningkatkan kesejahteraan manusia sekaligus mengurangi risiko lingkungan secara signifikan.</p>", quiz: [{type: "mcq", q:"Tujuan dari Ekonomi Hijau adalah...", options:["Meningkatkan emisi karbon", "Eksploitasi hutan besar-besaran", "Kesejahteraan naik & kerusakan alam berkurang", "Fokus keuntungan pabrik saja"], a:2}] }
+        { 
+            id: 3, 
+            title: "Potensi SDA (Sumber Daya Alam)", 
+            time: "40 Menit", 
+            indicator: "Mengidentifikasi potensi dan klasifikasi sumber daya alam Indonesia[cite: 1].", 
+            contentHTML: `
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Hutan Indonesia" class="module-img">
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--accent);">
+                    <p>Sumber daya alam mencakup seluruh potensi kekayaan yang terkandung di bumi, air, dan udara nusantara, yang dapat dieksplorasi serta dimanfaatkan oleh umat manusia guna menunjang kelangsungan hidup dan kemakmuran bersama[cite: 1]. Keanekaragaman topografi Indonesia, mulai dari puncak pegunungan tinggi berselimut hutan lebat hingga kedalaman palung samudra yang kaya biota, menyediakan modal pembangunan nasional yang sangat masif dan bernilai strategis tinggi.</p>
+                </div>
+                <button class="accordion glass">1. Klasifikasi Berdasarkan Sifat & Kelestariannya <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Secara ekologis, sumber daya alam diklasifikasikan ke dalam dua kategori utama. Pertama, <strong>Sumber Daya Alam Dapat Diperbarui (Renewable Resources)</strong> yaitu kekayaan alam yang dapat pulih atau diproduksi kembali secara alami dalam waktu relatif singkat, contohnya air tawar, kesuburan tanah, udara bersih, serta hasil hutan. Kedua, <strong>Sumber Daya Alam Tidak Dapat Diperbarui (Non-Renewable Resources)</strong> yaitu kekayaan alam yang memiliki cadangan terbatas dan akan habis jika dieksploitasi terus-menerus karena proses pembentukan geologisnya memakan waktu hingga jutaan tahun, seperti minyak bumi, gas alam, dan batubara[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Potensi Sektor Kehutanan & Perairan Nusantara <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Kawasan hutan tropis Indonesia memegang fungsi ganda yang sangat vital bagi kehidupan global. Secara ekonomis, hutan menghasilkan produk kayu dan hasil hutan non-kayu bernilai ekspor. Secara ekologis, hutan bertindak sebagai paru-paru dunia yang menyerap karbon dioksida, penyangga sistem tata air (hidrologi), serta pelindung keanekaragaman hayati. Di sisi lain, potensi perairan darat (sungai dan danau) serta perairan laut lepas menyimpan cadangan sumber daya perikanan tangkap, budidaya tambak, hingga potensi energi kelautan yang luar biasa besar[cite: 1].</p>
+                </div>
+            `, 
+            quiz: [
+                { type: "mcq", q: "Contoh kelompok sumber daya alam yang dapat diperbarui adalah...", options: ["Minyak bumi, batu bara, gas alam", "Air, tanah, tumbuhan hutan", "Emas, perak, timah", "Besi, nikel, perunggu"], a: 1 },
+                { type: "tf", q: "Minyak bumi dan batu bara termasuk jenis sumber daya alam yang tidak dapat diperbarui.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Sumber daya alam yang proses pembentukannya memerlukan waktu jutaan tahun di dalam bumi adalah...", options: ["Air hujan", "Sinar matahari", "Barang tambang mineral dan fosil", "Kesuburan humus tanah"], a: 2 },
+                { type: "tf", q: "Hutan memiliki fungsi ekologis sebagai penyeimbang iklim global dan penyedia oksigen.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Potensi perairan laut Indonesia sangat besar, salah satunya ditandai dengan kekayaan...", options: ["Gurun pasir luas", "Padang rumput sabana kering", "Terumbu karang dan keanekaragaman ikan", "Sungai es abadi"], a: 2 },
+                { type: "tf", q: "Eksploitasi sumber daya alam secara berlebihan tidak akan menimbulkan dampak buruk pada masa depan.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Segala sesuatu yang berada di alam dan dimanfaatkan untuk memenuhi kebutuhan manusia disebut...", options: ["Sumber daya alam", "Peninggalan sejarah", "Infrastruktur buatan", "Modal finansial"], a: 0 },
+                { type: "tf", q: "Air bersih merupakan kebutuhan mutlak yang dikategorikan sebagai SDA dapat diperbarui melalui siklus hidrologi.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Manakah tindakan bijak dalam memanfaatkan sumber daya alam hayati di hutan?", options: ["Melakukan penebangan liar secara masif", "Menerapkan sistem tebang pilih dan reboisasi", "Membakar hutan untuk lahan singgah", "Membiarkan hutan gundul tanpa penanganan"], a: 1 },
+                { type: "tf", q: "SDA abadi adalah sumber daya yang tidak akan pernah habis meskipun digunakan terus-menerus, seperti cahaya matahari.", options: ["Benar", "Salah"], a: 0 }
+            ] 
+        },
+        { 
+            id: 4, 
+            title: "Keanekaragaman Hayati", 
+            time: "40 Menit", 
+            indicator: "Menganalisis persebaran flora dan fauna berdasarkan garis Wallace dan Weber[cite: 1].", 
+            contentHTML: `
+                <img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80" alt="Fauna Indonesia" class="module-img">
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--primary);">
+                    <p>Negara Republik Indonesia diakui secara internasional sebagai salah satu pusat keanekaragaman hayati dunia atau negara megabiodiversity. Kekayaan flora dan fauna yang melimpah ini terbentuk berkat sejarah geologi kepulauan nusantara yang unik, di mana pergerakan lempeng benua purba membentuk jembatan darat dan pemisah laut yang memengaruhi pola migrasi serta evolusi biologis makhluk hidup di berbagai pulau[cite: 1].</p>
+                </div>
+                <button class="accordion glass">1. Zonasi Persebaran Fauna: Asiatis, Peralihan, & Australis <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Secara biogeografis, persebaran fauna di Indonesia dibagi menjadi tiga zona utama. <strong>Zona Asiatis (Barat)</strong> meliputi Sumatra, Jawa, Kalimantan, dan Bali, dengan karakteristik hewan bertubuh besar seperti gajah, badak, harimau, dan orangutan. <strong>Zona Australis (Timur)</strong> meliputi wilayah Papua dan pulau sekitarnya, dengan karakteristik hewan berkantung dan burung berbulu indah seperti kanguru pohon, kuskus, dan burung cendrawasih. Di antara kedua zona tersebut terdapat <strong>Zona Peralihan (Tengah)</strong> yang meliputi Sulawesi dan Nusa Tenggara, yang menjadi habitat unik spesies endemik asli nusantara seperti komodo, anoa, dan babirusa[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Peran Garis Biogeografi (Wallace dan Weber) <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Pemisahan tegas antarwilayah fauna tersebut dibatasi oleh garis khayal ilmiah. <strong>Garis Wallace</strong> (dicetuskan oleh Alfred Russel Wallace) membentang di antara Selat Lombok dan Selat Makassar, memisahkan fauna tipe Asiatis dengan zona Peralihan. Sementara itu, <strong>Garis Weber</strong> membentang di sebelah timur Sulawesi dan Maluku, memisahkan zona Peralihan dengan fauna tipe Australis. Pemahaman garis biogeografi ini sangat penting dalam upaya konservasi dan perlindungan satwa liar langka di Indonesia[cite: 1].</p>
+                </div>
+            `, 
+            quiz: [
+                { type: "mcq", q: "Garis khayal yang memisahkan fauna tipe Asiatis dengan wilayah Peralihan di Indonesia adalah...", options: ["Garis Wallace", "Garis Weber", "Garis Khatulistiwa", "Garis Bujur Timur"], a: 0 },
+                { type: "tf", q: "Fauna tipe Australis di Indonesia banyak ditemukan di wilayah kepulauan Papua.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Hewan endemik seperti Komodo, Anoa, dan Babirusa merupakan ciri khas fauna tipe...", options: ["Asiatis", "Australis", "Peralihan", "Kutub"], a: 2 },
+                { type: "tf", q: "Garis Weber adalah garis khayal yang memisahkan wilayah fauna Peralihan dengan wilayah Australis.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Harimau Sumatra dan Orangutan termasuk ke dalam kelompok fauna tipe...", options: ["Australis", "Asiatis", "Peralihan", "Neartik"], a: 1 },
+                { type: "tf", q: "Burung Cendrawasih dan Kasuari adalah contoh fauna yang berasal dari wilayah sebaran Asiatis.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Wilayah Indonesia bagian tengah (Sulawesi dan Nusa Tenggara) sering disebut sebagai zona...", options: ["Kawasan fauna Asiatis murni", "Kawasan fauna peralihan / endemik", "Kawasan fauna benua Afrika", "Kawasan dangkalan sahul"], a: 1 },
+                { type: "tf", q: "Indonesia dijuluki sebagai negara megabiodiversity karena kekayaan flora dan faunasanya yang sangat melimpah.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Hewan mamalia berukuran besar seperti badak dan gajah di Indonesia banyak ditemui di zona...", options: ["Papua", "Maluku", "Sumatra dan Jawa", "Nusa Tenggara Timur"], a: 2 },
+                { type: "tf", q: "Pelestarian hewan langka secara *in situ* dilakukan di luar habitat aslinya, contohnya kebun binatang.", options: ["Benar", "Salah"], a: 1 }
+            ] 
+        },
+        { 
+            id: 5, 
+            title: "Sumber Daya Tambang", 
+            time: "30 Menit", 
+            indicator: "Mengidentifikasi potensi bahan galian tambang dan tahapan pengelolaannya[cite: 1].", 
+            contentHTML: `
+                <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80" alt="Pertambangan Mineral" class="module-img">
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--secondary);">
+                    <p>Perut bumi nusantara menyimpan cadangan bahan galian tambang dan mineral logam yang luar biasa melimpah. Aktivitas pertambangan memegang peranan strategis dalam menopang ketahanan energi nasional, menggerakkan roda industri pengolahan manufaktur, serta menyumbangkan devisa ekspor terbesar bagi kas keuangan negara demi membiayai pembangunan infrastruktur publik di berbagai daerah[cite: 1].</p>
+                </div>
+                <button class="accordion glass">1. Penggolongan Bahan Galian Tambang Strategis <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Bahan tambang di Indonesia dikelompokkan ke dalam tiga golongan utama. Pertama, <strong>Sumber Energi</strong> meliputi minyak bumi, gas alam, dan batubara yang tersebar luas di Kalimantan, Sumatra, dan Papua. Kedua, <strong>Mineral Logam</strong> meliputi bijih nikel (Sulawesi Tenggara dan Maluku Utara), timah putih (Bangka Belitung), serta emas dan tembaga (Papua). Ketiga, <strong>Mineral Industri</strong> meliputi batu kapur, pasir kuarsa, marmer, dan belerang yang dimanfaatkan untuk bahan baku semen serta industri kimia[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Prosedur Tahapan Eksploitasi & Reklamasi <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Pengusahaan bahan tambang harus melalui tahapan baku yang berwawasan lingkungan. Tahapan tersebut meliputi penyelidikan umum, eksplorasi untuk menguji kadar cadangan, studi kelayakan lingkungan, konstruksi fasilitas, penambangan komersial (eksploitasi), hingga pemurnian. Setelah penambangan selesai, perusahaan wajib melaksanakan program <strong>reklamasi</strong> dan rehabilitasi lahan bekas tambang agar ekosistem alam kembali pulih dan produktif[cite: 1].</p>
+                </div>
+            `, 
+            quiz: [
+                { type: "mcq", q: "Tahapan awal dalam kegiatan pertambangan untuk menyelidiki dan memperkirakan cadangan mineral disebut...", options: ["Eksploitasi", "Eksplorasi", "Reklamasi", "Distribusi"], a: 1 },
+                { type: "tf", q: "Minyak bumi dan batu bara tergolong ke dalam kelompok bahan tambang sumber energi.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Kepulauan Bangka Belitung dikenal secara nasional sebagai daerah penghasil utama tambang...", options: ["Timah", "Nikel", "Emas", "Belerang"], a: 0 },
+                { type: "tf", q: "Kegiatan penambangan emas dan tembaga berskala besar salah satunya terdapat di wilayah Papua.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Manakah yang termasuk ke dalam kelompok bahan tambang mineral logam?", options: ["Batu kapur", "Bijih nikel dan besi", "Minyak bumi", "Pasir kuarsa"], a: 1 },
+                { type: "tf", q: "Tahap eksploitasi adalah proses pengambilan atau pengerukan bahan tambang secara komersial.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Proses pemulihan kembali lahan bekas galian tambang agar dapat berfungsi kembali disebut...", options: ["Urbanisasi", "Reklamasi", "Reboisasi hutan kota", "Irigasi teknis"], a: 1 },
+                { type: "tf", q: "Barang tambang merupakan jenis sumber daya alam yang tidak dapat diperbarui.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Wilayah Sulawesi Tenggara dan Maluku Utara terkenal memiliki potensi cadangan tambang...", options: ["Bijih nikel yang melimpah", "Timah putih", "Batu bara muda", "Gas alam cair"], a: 0 },
+                { type: "tf", q: "Pengambilan barang tambang secara ilegal tidak menimbulkan kerusakan lingkungan.", options: ["Benar", "Salah"], a: 1 }
+            ] 
+        },
+        { 
+            id: 6, 
+            title: "Pelestarian Lingkungan & Ekonomi Hijau", 
+            time: "30 Menit", 
+            indicator: "Memahami pembangunan berkelanjutan dan konsep ekonomi hijau[cite: 1].", 
+            contentHTML: `
+                <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80" alt="Ekonomi Hijau Lingkungan" class="module-img">
+                <div class="glass" style="padding: 15px; margin-bottom:15px; border-left: 5px solid var(--accent);">
+                    <p>Penerapan konsep ekonomi hijau (*green economy*) dan pembangunan berkelanjutan menjadi pilar krusial untuk memastikan bahwa pertumbuhan ekonomi nasional tidak mengorbankan kelestarian ekosistem lingkungan hidup. Melalui efisiensi penggunaan energi, transisi pemanfaatan energi terbarukan, serta peningkatan kesadaran ekologis di tengah masyarakat, kita berupaya menjamin ketersediaan sumber daya alam yang layak bagi kelangsungan hidup generasi masa depan[cite: 1].</p>
+                </div>
+                <button class="accordion glass">1. Prinsip Dasar Ekonomi Hijau & Keberlanjutan <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Ekonomi hijau berfokus pada upaya peningkatan kesejahteraan manusia dan penciptaan keadilan sosial, sekaligus secara signifikan mengurangi risiko lingkungan dan kelangkaan ekologis. Model ini mengintegrasikan kebijakan industri rendah karbon, pengelolaan limbah terpadu, konservasi keanekaragaman hayati, serta perlindungan daerah tangkapan air agar siklus ekosistem tetap seimbang dan tahan terhadap ancaman perubahan iklim global[cite: 1].</p>
+                </div>
+                <button class="accordion glass">2. Aksi Nyata Pelestarian Lingkungan Hidup <i class="fas fa-chevron-down" style="float:right;"></i></button>
+                <div class="panel">
+                    <p>Setiap warga negara memiliki tanggung jawab moral dan sosial dalam melestarikan lingkungan hidup. Langkah nyata yang dapat diimplementasikan meliputi gerakan reboisasi lahan gundul, penerapan prinsip pengelolaan sampah 3R (*Reduce, Reuse, Recycle*), pembuatan terasering pada lahan pertanian miring guna mencegah erosi tanah, serta perlindungan kawasan pesisir melalui rehabilitasi hutan mangrove demi membentengi garis pantai dari ancaman abrasi[cite: 1].</p>
+                </div>
+            `, 
+            quiz: [
+                { type: "mcq", q: "Konsep pembangunan ekonomi yang bertujuan meningkatkan kesejahteraan serta menekan risiko kerusakan lingkungan dinamakan...", options: ["Ekonomi kapitalis", "Ekonomi hijau (Green economy)", "Ekonomi tertutup", "Ekonomi tradisional"], a: 1 },
+                { type: "tf", q: "Pembangunan berkelanjutan adalah pembangunan untuk memenuhi kebutuhan masa kini tanpa mengorbankan masa depan.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Prinsip pengelolaan sampah 3R singkatan dari...", options: ["Run, Rest, Return", "Reduce, Reuse, Recycle", "Read, Record, Report", "Rate, Ratio, Range"], a: 1 },
+                { type: "tf", q: "Kegiatan reboisasi bertujuan untuk menghijaukan kembali kawasan hutan atau lahan yang sudah gundul.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Salah satu contoh tindakan nyata dalam menerapkan efisiensi energi di rumah adalah...", options: ["Menyalakan seluruh lampu sepanjang hari", "Mematikan perangkat elektronik saat tidak digunakan", "Membiarkan air keran mengalir terus", "Menggunakan kendaraan bermotor jarak dekat"], a: 1 },
+                { type: "tf", q: "Ekonomi hijau mengabaikan pentingnya keadilan sosial bagi masyarakat.", options: ["Benar", "Salah"], a: 1 },
+                { type: "mcq", q: "Pembuatan terasering (sengkedan) pada lahan pertanian miring bertujuan untuk...", options: ["Mempercepat proses erosi tanah", "Mencegah longsor dan mengurangi laju limpasan air hujan", "Menambah jumlah bebatuan di sawah", "Mempermudah genangan air laut"], a: 1 },
+                { type: "tf", q: "Daur ulang sampah plastik (recycle) membantu mengurangi penumpukan limbah anorganik di lingkungan.", options: ["Benar", "Salah"], a: 0 },
+                { type: "mcq", q: "Mengapa pelestarian terumbu karang di perairan laut sangat penting bagi lingkungan?", options: ["Sebagai hiasan dasar laut semata", "Sebagai tempat pemijahan ikan dan pelindung garis pantai", "Untuk mempercepat abrasi pantai", "Sebagai jalur pelayaran kapal besar"], a: 1 },
+                { type: "tf", q: "Pelestarian lingkungan hidup adalah tanggung jawab bersama antara pemerintah, masyarakat, dan dunia usaha.", options: ["Benar", "Salah"], a: 0 }
+            ] 
+        }
     ];
 
+    // ASESMEN AKHIR DIKEMBANGKAN MENJADI 30 NOMOR SOAL HOTS KOMPREHENSIF SESUAI MATERI HAL 4-36
     const assessmentQuiz = [
-        { type: "mcq", q: "Letak Indonesia di antara tiga lempeng bumi menyebabkan tingginya potensi bencana alam berupa...", options: ["Kekeringan", "Banjir", "Gempa bumi", "Angin topan"], a: 2 },
-        { type: "mcq", q: "Garis Weber memisahkan penyebaran fauna wilayah...", options: ["Asiatis & Peralihan", "Peralihan & Australis", "Asiatis & Australis", "Barat & Timur"], a: 1 },
-        { type: "mcq", q: "Salah satu contoh komoditas ekspor andalan non-migas Indonesia adalah...", options: ["Gandum", "Karet", "Kurma", "Batu Es"], a: 1 },
-        { type: "mcq", q: "Pengolongan sumber daya alam berdasarkan kelestariannya membagi SDA menjadi...", options: ["Hayati dan Non-Hayati", "Dapat diperbarui dan Tidak", "Darat dan Laut", "Mineral dan Gas"], a: 1 }
+        { type: "mcq", q: "1. Letak astronomis Indonesia di antara 6°LU - 11°LS dan 95°BT - 141°BT menyebabkan wilayah ini memiliki curah hujan tinggi dan penyinaran matahari sepanjang tahun. Jika dianalisis secara spasial, implikasi langsung kondisi tersebut terhadap sektor agraris adalah...", options: ["Petani hanya dapat bercocok tanam satu kali dalam setahun", "Sektor pertanian dapat beroperasi secara produktif sepanjang tahun", "Tanaman pangan gagal tumbuh akibat intensitas cahaya berlebih", "Ketersediaan air tanah selalu mengalami defisit di musim kemarau"], a: 1 },
+        { type: "mcq", q: "2. Indonesia berada di jalur pertemuan tiga lempeng litosfer utama (Eurasia, Indo-Australia, dan Pasifik). Berdasarkan kondisi geologis ini, dampak yang paling dominan dirasakan oleh masyarakat secara jangka panjang adalah...", options: ["Sering terjadi badai salju di dataran rendah", "Tingginya potensi bencana gempa bumi dan kesuburan tanah vulkanik", "Wilayah daratan semakin menyusut akibat abrasi kutub", "Hilangnya seluruh cadangan air bersih di dalam tanah"], a: 1 },
+        { type: "mcq", q: "3. Perbedaan relief muka bumi antara dataran rendah dan pegunungan memicu variasi komoditas yang dihasilkan penduduk. Analisis manakah yang paling tepat menggambarkan interaksi perdagangan antardaerah yang terjadi?", options: ["Dataran rendah membeli seluruh industri berat dari pegunungan", "Pegunungan mengirimkan hasil hortikultura untuk ditukar dengan hasil perikanan pesisir", "Setiap wilayah menutup diri dari perdagangan luar", "Perdagangan hanya terjadi jika ada intervensi pemerintah pusat"], a: 1 },
+        { type: "mcq", q: "4. Jalur rempah nusantara sejak zaman kuno telah menarik bangsa asing untuk datang berdagang. Hal ini membuktikan bahwa faktor geografi yang paling menentukan kemajuan ekonomi suatu wilayah di masa lalu adalah...", options: ["Ketersediaan fasilitas jalan tol darat modern", "Posisi strategis sebagai titik silang pelayaran internasional", "Jumlah penduduk kota yang padat industri", "Kebijakan proteksionisme tarif bea masuk"], a: 1 },
+        { type: "mcq", q: "5. Sumber daya alam diklasifikasikan menjadi dapat diperbarui dan tidak dapat diperbarui. Jika suatu kawasan tambang batubara dieksploitasi secara masif tanpa kendali, apa dampak krusial yang akan dihadapi generasi mendatang?", options: ["Cadangan energi fosil akan mengalami kepunahan total dan krisis", "Tanah di sekitar tambang akan mendadak menjadi sangat subur", "Terbentuknya cadangan batubara baru dalam waktu sebulan", "Suhu udara global akan menurun drastis secara merata"], a: 0 },
+        { type: "mcq", q: "6. Fungsi ekologis hutan hujan tropis sangat krusial bagi keseimbangan biosfer global. Tindakan destruktif berupa alih fungsi hutan menjadi perkebunan monokultur tanpa kaidah konservasi akan memicu...", options: ["Peningkatan drastis jumlah spesies hewan langka", "Hilangnya fungsi hidrologi yang memicu banjir dan pemanasan global", "Penurunan kadar karbon dioksida di atmosfer secara stabil", "Stabilitas tata air tanah yang semakin meningkat"], a: 1 },
+        { type: "mcq", q: "7. Keanekaragaman hayati Indonesia terbagi menjadi tiga zona fauna melalui Garis Wallace dan Weber. Mengapa fauna di Sulawesi dan Nusa Tenggara memiliki keunikan tersendiri (hewan endemik seperti anoa dan komodo)?", options: ["Karena wilayah tersebut pernah menyatu langsung dengan benua Eropa", "Karena letaknya di zona transisi yang terisolasi dari daratan benua besar Asia dan Australia", "Karena pengaruh iklim kutub yang sangat dingin", "Karena migrasi buatan yang dilakukan manusia purba"], a: 1 },
+        { type: "mcq", q: "8. Burung Cendrawasih di Papua memiliki kemiripan karakteristik dengan fauna di benua Australia. Secara historis dan geologis, hal ini disebabkan oleh...", options: ["Pernah menyatunya daratan Papua dengan daratan Australia dalam Dangkalan Sahul", "Arus angin laut yang membawa burung tersebut dari benua lain", "Suhu udara di Papua sama persis dengan wilayah gurun Australia", "Kesamaan jenis batuan sedimen di kedua wilayah"], a: 0 },
+        { type: "mcq", q: "9. Kegiatan pertambangan nikel di Sulawesi Tenggara mendatangkan devisa besar, namun di sisi lain sering meninggalkan lubang galian terbuka. Kebijakan manajemen lingkungan apa yang wajib diterapkan perusahaan tambang guna mematuhi prinsip keberlanjutan?", options: ["Meninggalkan lokasi galian begitu saja setelah selesai", "Melaksanakan program reklamasi dan revegetasi lahan pascatambang", "Melakukan pembakaran hutan di sekitar lokasi tambang", "Memperluas area galian tanpa batas izin"], a: 1 },
+        { type: "mcq", q: "10. Penerapan konsep ekonomi hijau (*green economy*) pada sektor industri manufaktur menuntut adanya efisiensi energi dan penurunan emisi karbon. Tujuan utama dari kebijakan tersebut adalah...", options: ["Meningkatkan keuntungan perusahaan tanpa peduli polusi", "Mencapai pertumbuhan ekonomi yang selaras dengan pelestarian fungsi ekosistem", "Menghentikan seluruh kegiatan pabrik di perkotaan", "Menghapuskan penggunaan teknologi digital di pabrik"], a: 1 },
+        { type: "mcq", q: "11. Perhatikan pernyataan berikut: (1) Letak di antara dua benua dan samudra; (2) Pertemuan tiga lempeng aktif; (3) Berada di garis khatulistiwa. Manakah kombinasi yang menyebabkan Indonesia memiliki kekayaan hayati sekaligus kerawanan bencana gempa yang tinggi?", options: ["(1) dan (2)", "(1) dan (3)", "(2) dan (3)", "Semua benar"], a: 3 },
+        { type: "mcq", q: "12. Wilayah Indonesia bagian barat memiliki tipe fauna Asiatis seperti gajah dan harimau. Faktor geografis purba apa yang menyebabkan kesamaan fauna ini dengan daratan Asia?", options: ["Adanya Dangkalan Sunda yang menghubungkan Indonesia barat dengan daratan Asia pada masa es purba", "Kedalaman laut yang sangat curam di Selat Malaka", "Pergerakan angin muson barat setiap tahun", "Kesamaan garis lintang bumi"], a: 0 },
+        { type: "mcq", q: "13. Aktivitas perdagangan antarpulau di Indonesia sangat bergantung pada moda transportasi laut. Jika terjadi hambatan distribusi akibat cuaca ekstrem di selat penghubung, dampak ekonomi langsung yang muncul adalah...", options: ["Penurunan harga barang secara serentak di seluruh pasar", "Kelangkaan pasokan barang dan lonjakan harga komoditas di daerah tujuan", "Peningkatan drastis jumlah ekspor ke luar negeri", "Stabilitas ekonomi daerah tetap terjaga tanpa kendala"], a: 1 },
+        { type: "mcq", q: "14. Upaya konservasi *ex situ* berbeda dengan pelestarian *in situ*. Contoh bentuk pelestarian flora dan fauna secara *ex situ* adalah...", options: ["Taman Nasional Ujung Kulon", "Cagar Alam Anoa di Sulawesi", "Kebun Raya Bogor dan Taman Safari", "Hutan lindung di lereng gunung"], a: 2 },
+        { type: "mcq", q: "15. Pembangunan infrastruktur jalan trans di pulau-pulau besar sering membuka akses ekonomi baru, namun jika tidak dikontrol dapat memicu deforestasi. Dilema ini menuntut pemerintah menerapkan prinsip...", options: ["Eksploitasi mutlak demi pertumbuhan PDB", "Pembangunan berkelanjutan (*sustainable development*)", "Penghentian total seluruh proyek konstruksi", "Pengalihan seluruh dana ke sektor pariwisata"], a: 1 },
+        { type: "mcq", q: "16. Komoditas ekspor tambang non-migas seperti bijih besi dan tembaga memerlukan proses pemurnian (*smelting*) di dalam negeri sebelum diekspor. Kebijakan hilirisasi tambang ini bertujuan untuk...", options: ["Menurunkan nilai jual barang tambang di pasaran", "Memberikan nilai tambah ekonomi dan menyerap tenaga kerja lokal", "Mempercepat habisnya cadangan mineral dalam negeri", "Mengurangi devisa negara secara signifikan"], a: 1 },
+        { type: "mcq", q: "17. Indonesia memiliki tiga zona waktu (WIB, WITA, WIT). Selisih waktu antara Jakarta (WIB) dan Jayapura (WIT) adalah dua jam lebih cepat Jayapura. Hal ini disebabkan oleh perbedaan...", options: ["Garis lintang bumi", "Garis bujur bumi", "Ketinggian tempat dari permukaan laut", "Kecepatan rotasi bumi tiap pulau"], a: 1 },
+        { type: "mcq", q: "18. Pembuatan terasering (sengkedan) pada lahan pertanian di daerah pegunungan merupakan bentuk adaptasi manusia terhadap kondisi relief guna mencegah...", options: ["Terjadinya intrusi air laut", "Erosi tanah dan longsor akibat limpasan air hujan", "Peningkatan suhu udara global", "Gempa tektonik lokal"], a: 1 },
+        { type: "mcq", q: "19. Jika seluruh es di kutub mencair akibat pemanasan global yang dipicu oleh emisi karbon berlebih, dampak geografis langsung bagi negara kepulauan seperti Indonesia adalah...", options: ["Bertambah luasnya daratan pantai secara drastis", "Tenggelamnya pulau-pulau kecil dan wilayah dataran rendah pesisir", "Penurunan permukaan air laut secara merata", "Stabilnya ekosistem terumbu karang"], a: 1 },
+        { type: "mcq", q: "20. Perhatikan data berikut: (1) Rotasi bumi; (2) Revolusi bumi terhadap matahari; (3) Kemiringan sumbu bumi. Faktor utama yang menyebabkan terjadinya pergantian musim hujan dan kemarau di Indonesia adalah...", options: ["(1) saja", "(2) dan pergerakan angin muson", "(3) saja", "Semua salah"], a: 1 },
+        { type: "mcq", q: "21. Pelabuhan Makassar dan Pelabuhan Tanjung Priok berfungsi ganda sebagai hub logistik nasional. Analisis kontribusi pelabuhan tersebut terhadap ketimpangan harga antarwilayah adalah...", options: ["Memperlebar selisih harga barang pokok", "Menjadi simpul penyeimbang arus barang sehingga menekan disparitas harga", "Menghentikan jalur perdagangan laut antarprovinsi", "Memonopoli seluruh hasil komoditas lokal"], a: 1 },
+        { type: "mcq", q: "22. Mengapa tanah vulkanik di sekitar lereng gunung berapi aktif di Indonesia sangat diminati oleh para petani untuk kegiatan pertanian?", options: ["Karena tanah tersebut miskin unsur hara", "Karena kaya akan kandungan mineral dan unsur hara akibat pelapukan abu vulkanik", "Karena tidak pernah mengalami erosi sama sekali", "Karena suhunya selalu dingin sepanjang hari"], a: 1 },
+        { type: "mcq", q: "23. Perusahaan tambang modern diwajibkan menyusun dokumen AMDAL (Analisis Mengenai Dampak Lingkungan) sebelum beroperasi. Esensi utama dari AMDAL adalah...", options: ["Alat untuk mempercepat proses perusakan hutan", "Kajian kelayakan dampak penting suatu usaha terhadap lingkungan hidup", "Syarat administratif semata tanpa pengawasan", "Bukti kepemilikan saham perusahaan tambang"], a: 1 },
+        { type: "mcq", q: "24. Konservasi terumbu karang di kawasan pesisir sangat esensial karena selain menjadi habitat ikan, terumbu karang juga berfungsi sebagai...", options: ["Pemasok badai tropis di lautan", "Pelindung alami garis pantai dari hantaman gelombang abrasi", "Sumber utama limbah plastik industri", "Penyebab utama naiknya permukaan air laut"], a: 1 },
+        { type: "mcq", q: "25. Pemanfaatan energi baru terbarukan (EBT) seperti tenaga surya, angin, dan panas bumi (*geothermal*) di Indonesia terus digalakkan. Alasan geografi utama pengembangan EBT ini adalah...", options: ["Indonesia memiliki potensi sumber energi bersih melimpah dari alam", "Biaya pemasangan awal yang gratis untuk seluruh warga", "Bahan bakar fosil tidak akan pernah habis", "Energi fosil lebih ramah lingkungan dibanding EBT"], a: 0 },
+        { type: "mcq", q: "26. Perbedaan kebudayaan dan mata pencaharian penduduk antara masyarakat pesisir dan masyarakat pegunungan merupakan wujud dari proses...", options: ["Asimilasi budaya total", "Adaptasi manusia terhadap kondisi lingkungan geografis tempat tinggalnya", "Uniformitas sosial secara nasional", "Isolasi geografis mutlak"], a: 1 },
+        { type: "mcq", q: "27. Dalam konteks ekonomi hijau, pengelolaan sampah rumah tangga dengan metode 3R (*Reduce, Reuse, Recycle*) bertujuan untuk...", options: ["Menimbun sebanyak mungkin sampah di TPA perkotaan", "Mengurangi volume limbah, memperpanjang masa pakai barang, dan mendaur ulang material", "Membakar sampah plastik di udara terbuka", "Membuang limbah organik langsung ke sungai"], a: 1 },
+        { type: "mcq", q: "28. Mengapa jalur penerbangan internasional banyak melintasi wilayah udara Indonesia?", options: ["Karena letak geografis Indonesia berada di antara benua Asia dan Australia yang menghubungkan lalu lintas udara global", "Karena tarif bandara di Indonesia paling murah di dunia", "Karena wilayah udara Indonesia tidak memiliki aturan hukum", "Karena seluruh pesawat wajib transit di Indonesia"], a: 0 },
+        { type: "mcq", q: "29. Dampak negatif dari konversi lahan pertanian subur menjadi kawasan perumahan industri terhadap ketahanan pangan nasional adalah...", options: ["Meningkatnya cadangan pangan secara drastis", "Menurunnya kapasitas produksi hasil pertanian pangan lokal", "Bertambahnya kesuburan tanah perkotaan", "Tidak ada pengaruh sama sekali"], a: 1 },
+        { type: "mcq", q: "30. Evaluasi kritis terhadap pemanfaatan sumber daya alam: Mengapa pendekatan pembangunan yang hanya berorientasi pada keuntungan jangka pendek (*short-term profit*) sering kali merugikan masa depan bangsa?", options: ["Karena menjamin ketersediaan kekayaan alam selamanya", "Karena memicu kerusakan lingkungan, kelangkaan sumber daya, dan bencana ekologis", "Karena menurunkan tingkat kemiskinan secara permanen", "Karena mempercepat pertumbuhan teknologi hijau"], a: 1 }
     ];
 
     let currentUserRole = null;
@@ -441,12 +632,10 @@
         name: '', kelas: '', xp: 0, level: 1, modulesCompleted: [], badges: [], studyTime: 0, avgScore: 0, settings: { dark: false, contrast: false, fontSize: 16 }
     };
 
-    // Sinkronisasi Kirim Data ke Google Sheets
     function saveDB() {
         if (currentUserRole === 'siswa' && state && state.id) {
             updateDashboardSiswaUI();
             
-            // Kirim data secara background menggunakan Fetch API
             fetch(SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
@@ -481,7 +670,6 @@
 
         const studentId = (nama + "_" + kelas).toLowerCase().replace(/\s+/g, '');
         
-        // Ambil data lokal/default sementara
         state = JSON.parse(JSON.stringify(defaultStudentState));
         state.name = nama;
         state.kelas = kelas;
@@ -495,7 +683,7 @@
         
         applySettings();
         navigate('dashboard');
-        saveDB(); // Catat login awal ke spreadsheet
+        saveDB(); 
     }
 
     function doLoginGuru() {
@@ -527,7 +715,7 @@
     setInterval(() => {
         if(currentUserRole === 'siswa' && state) {
             state.studyTime += 1;
-            if(state.studyTime % 60 === 0) saveDB(); // Kirim data setiap 1 menit belajar
+            if(state.studyTime % 60 === 0) saveDB(); 
         }
     }, 1000);
 
@@ -619,7 +807,6 @@
         document.getElementById('nav-assessment').disabled = state.modulesCompleted.length < 6;
     }
 
-    // Mengambil data siswa untuk Dashboard Guru dari Google Sheets
     function loadTeacherData() {
         const tbody = document.getElementById('teacher-table-body');
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px;">Mengambil data terbaru dari Google Sheets...</td></tr>';
@@ -661,7 +848,7 @@
             })
             .catch(err => {
                 console.error(err);
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; color: red;">Gagal memuat data. Periksa koneksi internet atau deployment Apps Script.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px; color: red;">Gagal memuat data. Periksa koneksi internet Anda.</td></tr>';
             });
     }
 
@@ -703,7 +890,7 @@
             </div>
             ${mod.contentHTML}
             <div style="text-align:center; margin-top:40px; padding-top: 20px; border-top: 1px solid var(--glass-border);">
-                <button class="btn" style="background:var(--accent); font-size: 1.1rem; padding: 12px 25px;" onclick="startQuiz(${mod.id})"><i class="fas fa-gamepad"></i> Mulai Kuis Modul</button>
+                <button class="btn" style="background:var(--accent); font-size: 1.1rem; padding: 12px 25px;" onclick="startQuiz(${mod.id})"><i class="fas fa-gamepad"></i> Mulai Kuis Modul (10 Soal)</button>
             </div>
         `;
         document.getElementById('module-content-area').innerHTML = html;
@@ -737,7 +924,7 @@
         
         document.getElementById('view-module-detail').style.display = 'none';
         document.getElementById('view-quiz').style.display = 'block';
-        document.getElementById('quiz-title').innerText = `Kuis Modul ${moduleId}`;
+        document.getElementById('quiz-title').innerText = `Kuis Modul ${moduleId} (10 Soal)`;
         renderQuestion();
     }
 
@@ -749,7 +936,7 @@
 
         document.querySelectorAll('main > section').forEach(el => el.style.display = 'none');
         document.getElementById('view-quiz').style.display = 'block';
-        document.getElementById('quiz-title').innerText = `Assessment Akhir Keseluruhan`;
+        document.getElementById('quiz-title').innerText = `Assessment Akhir Keseluruhan (30 Soal HOTS)`;
         renderQuestion();
     }
 
@@ -824,7 +1011,7 @@
                     addXP(100);
                     awardBadge(`b${currentModId}`);
                     state.avgScore = Math.round(((state.avgScore * (state.modulesCompleted.length - 1)) + currentScore) / state.modulesCompleted.length);
-                    saveDB(); // Kirim data terbaru ke Sheets
+                    saveDB(); 
                 }
                 triggerConfetti();
                 showModal("Luar Biasa!", `Nilai Anda: ${currentScore}. Anda LULUS Modul ${currentModId}!`);
